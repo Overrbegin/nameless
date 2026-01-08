@@ -14,7 +14,7 @@
         </div>
       </div>
     {else}
-      <a class="item{if isset($item.active)} active{/if}" href="{$item.link}" target="{$item.target}">{$item.icon} {$item.title}</a>
+      <a class="item{if isset($item.active)} active{/if}{if $item.title|lower == 'store'} store-btn{/if}" href="{$item.link}" target="{$item.target}">{$item.icon} {$item.title}</a>
     {/if}
   {/foreach}
 </div>
@@ -39,6 +39,8 @@
                 {/foreach}
               </div>
             </div>
+          {elseif $item.title|lower == 'store'}
+            <a class="item store-btn{if isset($item.active)} active{/if}" href="{$item.link}" target="{$item.target}">{$item.icon} {$item.title}</a>
           {else}
             <a class="item{if isset($item.active)} active{/if}" href="{$item.link}" target="{$item.target}">{$item.icon} {$item.title}</a>
           {/if}
@@ -88,33 +90,106 @@
 
     <div class="ui masthead"{if isset($BANNER_IMAGE)} style="background-image:url('{$BANNER_IMAGE}')"{/if}>
       <div class="ui container">
-        <div class="ui stackable grid">
-          <div class="ui middle aligned row">
-            <div class="eight wide column">
-              <h1>{$SITE_NAME}</h1>
-            </div>
-            <div class="eight wide column">
-              {if isset($MINECRAFT) && isset($SERVER_QUERY)}
-                <div class="connect-server">
+        <div class="hero-grid">
+          <!-- Left Side: Player Count -->
+          <div class="hero-left">
+            {if isset($MINECRAFT) && isset($SERVER_QUERY)}
+              <div class="player-count">
+                <div class="play-btn" onclick="copy('#ip')" data-tooltip="{if isset($CLICK_TO_COPY_TOOLTIP)}{$CLICK_TO_COPY_TOOLTIP}{else}Click to copy IP{/if}" data-variation="mini" data-inverted="" data-position="bottom center">
+                  <i class="play icon"></i>
+                </div>
+                <div class="count-text">
                   {if isset($SERVER_QUERY.status_value) && ($SERVER_QUERY.status_value == 1)}
                     {if isset($SERVER_QUERY.status_full)}
-                      <h4 class="ui header">{$SERVER_QUERY.status_full}</h4>
+                      <span class="count-number">{$SERVER_QUERY.status_full}</span>
                     {else}
-                      <h4 class="ui header">{$SERVER_QUERY.x_players_online}</h4>
+                      <span class="count-number">{$SERVER_QUERY.x_players_online}</span>
                     {/if}
                   {else}
-                    <h4 class="ui header">{$SERVER_OFFLINE}</h4>
+                    <span class="count-number">{$SERVER_OFFLINE}</span>
                   {/if}
                   {if isset($CLICK_TO_COPY_TOOLTIP)}
-                    <h4 class="ui header">
-                      <span onclick="copy('#ip')" data-tooltip="{$CLICK_TO_COPY_TOOLTIP}" data-variation="mini" data-inverted="" data-position="bottom center">{$CONNECT_WITH}</span>
-                    </h4>
+                    <span class="count-label" onclick="copy('#ip')">{$CONNECT_WITH}</span>
                   {/if}
                 </div>
-              {/if}
-            </div>
+              </div>
+            {/if}
+          </div>
+          
+          <!-- Center: Logo -->
+          <div class="hero-center">
+            {if isset($LOGO_IMAGE)}
+              <img src="{$LOGO_IMAGE}" alt="{$SITE_NAME}" class="site-logo">
+            {else}
+              <h1 class="site-logo-text">{$SITE_NAME}</h1>
+            {/if}
+          </div>
+          
+          <!-- Right Side: Discord Stats -->
+          <div class="hero-right">
+            {if isset($DISCORD_GUILD_ID)}
+              <a href="{if isset($DISCORD_INVITE_URL)}{$DISCORD_INVITE_URL}{else}#{/if}" class="discord-stats" target="_blank" id="discord-widget-link">
+                <div class="discord-icon">
+                  <i class="fab fa-discord"></i>
+                </div>
+                <div class="discord-text">
+                  <span class="discord-count" id="discord-member-count">Loading...</span>
+                  <span class="discord-label" id="discord-link-label">{if isset($DISCORD_INVITE_URL)}{$DISCORD_INVITE_URL|replace:'https://':''}{else}Discord{/if}</span>
+                </div>
+              </a>
+            {else}
+              <div class="discord-stats" style="display: none;" id="discord-widget-link">
+                <div class="discord-icon">
+                  <i class="fab fa-discord"></i>
+                </div>
+                <div class="discord-text">
+                  <span class="discord-count" id="discord-member-count">--</span>
+                  <span class="discord-label">Users Online</span>
+                </div>
+              </div>
+            {/if}
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Welcome Banner -->
+    <div class="ui container">
+      <div class="welcome-banner">
+        <div class="welcome-content">
+          {if isset($LOGGED_IN_USER)}
+            <img src="{$LOGGED_IN_USER.avatar}" alt="{$LOGGED_IN_USER.username}" class="welcome-avatar">
+            <div class="welcome-text">
+              <h3>Welcome back, {$LOGGED_IN_USER.username}!</h3>
+              <p>Great to see you again in our community.</p>
+            </div>
+          {else}
+            <img src="{$TEMPLATE.path}img/default_avatar.png" alt="Guest" class="welcome-avatar" onerror="this.src='https://crafatar.com/avatars/c06f89064c8a49119c29ea1dbd1aab82?size=50&overlay'">
+            <div class="welcome-text">
+              <h3>Welcome to {$SITE_NAME}</h3>
+              <p>To join our community, please login or register!</p>
+            </div>
+          {/if}
+        </div>
+        
+        <div class="welcome-actions">
+          {if !isset($LOGGED_IN_USER)}
+            <a href="{$LOGIN_URL}" class="ui button login-btn">Log In</a>
+            <a href="{$REGISTER_URL}" class="ui button register-btn">Register</a>
+          {else}
+            <a href="{$USER_CP_URL}" class="ui button register-btn"><i class="user icon"></i> User CP</a>
+          {/if}
+        </div>
+        
+        {if isset($STORE_URL)}
+          <a href="{$STORE_URL}" class="store-button">
+            <div class="store-text">
+              <span class="store-title">STORE</span>
+              <span class="store-subtitle">Shop now!</span>
+            </div>
+            <i class="shopping cart icon"></i>
+          </a>
+        {/if}
       </div>
     </div>
     
