@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MCPrison - Minecraft Server</title>
+    <meta name="description" content="Join MCPrison - The ultimate Minecraft prison server experience">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#forum" class="nav-link">
+                        <i class="fas fa-comments"></i> Forum
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#store" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Store
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#rules" class="nav-link">
+                        <i class="fas fa-book"></i> Rules
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-plus"></i> More <i class="fas fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#staff">Staff Team</a></li>
+                        <li><a href="#vote">Vote</a></li>
+                        <li><a href="#discord">Discord</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <!-- Server IP Display -->
+            <div class="server-info left">
+                <div class="info-box">
+                    <div class="player-count">34075 PLAYERS ONLINE</div>
+                    <button class="copy-ip-btn" onclick="copyIP()">
+                        <i class="fas fa-play-circle"></i> CLICK TO COPY IP
+                    </button>
+                </div>
+            </div>
+
+            <!-- Logo -->
+            <div class="logo-container">
+                <img src="assets/images/logo.png" alt="MCPrison Logo" class="main-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <h1 class="logo-text" style="display:none;">MCPRISON</h1>
+            </div>
+
+            <!-- Discord Info -->
+            <div class="server-info right">
+                <div class="info-box discord-box">
+                    <div class="discord-icon">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <div class="discord-info">
+                        <div class="discord-count">564 USERS ONLINE</div>
+                        <div class="discord-link">DISCORD.GG/DRMHWF8WKD</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Main Content -->
+                <div class="main-content">
+                    <!-- Welcome Box -->
+                    <div class="welcome-box">
+                        <div class="welcome-header">
+                            <img src="assets/images/cobalt-icon.png" alt="Cobalt" class="welcome-icon" onerror="this.style.display='none';">
+                            <div class="welcome-text">
+                                <h2>Welcome to Cobalt</h2>
+                                <p>To join our community, please login or register!</p>
+                            </div>
+                            <div class="welcome-actions">
+                                <button class="btn btn-primary" onclick="showLogin()">Log In</button>
+                                <button class="btn btn-secondary" onclick="showRegister()">Register</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Post -->
+                    <article class="post featured-post">
+                        <div class="post-image">
+                            <img src="assets/images/featured-post.jpg" alt="Featured Post" onerror="this.src='assets/images/placeholder.jpg';">
+                            <button class="fullscreen-btn" onclick="toggleFullscreen(this)">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                        <div class="post-content">
+                            <div class="post-header">
+                                <h2 class="post-title">Example Post</h2>
+                                <div class="post-badges">
+                                    <span class="badge badge-updates">Updates</span>
+                                    <span class="badge badge-news">News</span>
+                                </div>
+                            </div>
+                            <div class="post-excerpt">
+                                <p>Here is a test of the Ghost module's new post summary feature! This allows you to customize the short section content that appears on the home page and summarizes your post. We're working on more updates for the ghost module in addition to this, so stay tuned!</p>
+                            </div>
+                            <div class="post-footer">
+                                <div class="post-author">
+                                    <img src="assets/images/author-avatar.png" alt="Samerton" class="author-avatar" onerror="this.src='assets/images/default-avatar.png';">
+                                    <span class="author-name">Samerton</span>
+                                </div>
+                                <div class="post-meta">
+                                    <span class="post-date">Jan 11th, 2022</span>
+                                    <span class="post-read-time">1 minute read</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Posts Grid -->
+                    <div class="posts-grid">
+                        <!-- Post 1 -->
+                        <article class="post card-post">
+                            <div class="post-image">
+                                <img src="assets/images/post-1.jpg" alt="Example Post 5" onerror="this.src='assets/images/placeholder.jpg';">
+                            </div>
+                            <div class="post-content">
+                                <h3 class="post-title">Example Post 5</h3>
+                                <div class="post-badges">
+                                    <span class="badge badge-updates">Updates</span>
+                                </div>
+                                <p class="post-excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse eget enim at mi hendrerit pulvinar. Suspendisse mattis, urna et molestie aliquet, mauris est ultrices lorem, sed euismod...</p>
+                                <div class="post-footer">
+                                    <div class="post-author">
+                                        <img src="assets/images/default-avatar.png" alt="Admin" class="author-avatar">
+                                        <span class="author-name">Admin</span>
+                                    </div>
+                                    <div class="post-meta">
+                                        <span class="post-date">Jan 10th, 2022</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 2 -->
+                        <article class="post card-post">
+                            <div class="post-image">
+                                <img src="assets/images/post-2.jpg" alt="Example Post 4" onerror="this.src='assets/images/placeholder.jpg';">
+                            </div>
+                            <div class="post-content">
+                                <h3 class="post-title">Example Post 4</h3>
+                                <div class="post-badges">
+                                    <span class="badge badge-gameplay">Gameplay</span>
+                                </div>
+                                <p class="post-excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse eget enim at mi hendrerit pulvinar. Suspendisse mattis, urna et molestie aliquet, mauris est ultrices lorem, sed euismod...</p>
+                                <div class="post-footer">
+                                    <div class="post-author">
+                                        <img src="assets/images/default-avatar.png" alt="Admin" class="author-avatar">
+                                        <span class="author-name">Admin</span>
+                                    </div>
+                                    <div class="post-meta">
+                                        <span class="post-date">Jan 9th, 2022</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- Store Widget -->
+                    <div class="widget store-widget">
+                        <div class="widget-content">
+                            <h3 class="widget-title">STORE</h3>
+                            <p class="widget-subtitle">Shop now!</p>
+                            <a href="#store" class="store-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Server Stats Widget -->
+                    <div class="widget stats-widget">
+                        <h4 class="widget-header">Server Statistics</h4>
+                        <div class="widget-content">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Players:</span>
+                                <span class="stat-value">34,075</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Registered Users:</span>
+                                <span class="stat-value">12,543</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Forum Posts:</span>
+                                <span class="stat-value">8,921</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Server Uptime:</span>
+                                <span class="stat-value">99.9%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discord Widget -->
+                    <div class="widget discord-widget">
+                        <h4 class="widget-header">Join Our Discord</h4>
+                        <div class="widget-content">
+                            <div class="discord-info-sidebar">
+                                <i class="fab fa-discord discord-icon-large"></i>
+                                <p>Connect with our community!</p>
+                                <a href="https://discord.gg/DRMHWF8WKD" target="_blank" class="btn btn-discord">Join Discord</a>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About MCPrison</h4>
+                    <p>The ultimate Minecraft prison server experience with custom plugins, active community, and regular updates.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#forum">Forum</a></li>
+                        <li><a href="#store">Store</a></li>
+                        <li><a href="#rules">Rules</a></li>
+                        <li><a href="#vote">Vote</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MCPrison. All rights reserved. Built from scratch - No 3rd party installation required.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <input type="text" id="login-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="remember-me" name="remember">
+                    <label for="remember-me">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <div class="form-footer">
+                    <a href="#" onclick="showRegister(); return false;">Don't have an account? Register</a>
+                    <a href="#" onclick="alert('Password reset coming soon!'); return false;">Forgot password?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register</h2>
+            <form class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" name="username" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="register-password-confirm">Confirm Password</label>
+                    <input type="password" id="register-password-confirm" name="password_confirm" required>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="agree-terms" name="terms" required>
+                    <label for="agree-terms">I agree to the terms and conditions</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Register</button>
+                <div class="form-footer">
+                    <a href="#" onclick="showLogin(); return false;">Already have an account? Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
