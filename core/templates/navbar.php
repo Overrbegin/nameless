@@ -182,8 +182,44 @@ $smarty->assign(array(
     'USER_AREA' => $user_area,
     'USER_DROPDOWN' => $user_area_left,
     'USER_SECTION' => $user_section,
-    'ANNOUNCEMENTS' => Announcements::getAvailable(PAGE, defined('CUSTOM_PAGE') ? CUSTOM_PAGE : null, !$user->isLoggedIn() ? array(0) : $user->getAllGroupIds())
+    'ANNOUNCEMENTS' => Announcements::getAvailable(PAGE, defined('CUSTOM_PAGE') ? CUSTOM_PAGE : null, !$user->isLoggedIn() ? array(0) : $user->getAllGroupIds()),
+    'LOGIN_URL' => URL::build('/login'),
+    'REGISTER_URL' => URL::build('/register'),
+    'USER_CP_URL' => URL::build('/user')
 ));
+
+// Get Discord settings from cache
+$cache->setCache('social_media');
+if ($cache->isCached('discord')) {
+    $discord_id = $cache->retrieve('discord');
+    if (!empty($discord_id)) {
+        $smarty->assign('DISCORD_GUILD_ID', $discord_id);
+    }
+}
+if ($cache->isCached('discord_invite_url')) {
+    $discord_invite = $cache->retrieve('discord_invite_url');
+    if (!empty($discord_invite)) {
+        $smarty->assign('DISCORD_INVITE_URL', $discord_invite);
+    }
+}
+
+// Get Store URL from navigation if exists
+$nav_links = $navigation->returnNav('top');
+foreach ($nav_links as $link) {
+    if (stripos($link['title'], 'store') !== false || stripos($link['link'], 'store') !== false) {
+        $smarty->assign('STORE_URL', $link['link']);
+        break;
+    }
+}
+
+// Get Logo image if set
+$cache->setCache('backgroundcache');
+if ($cache->isCached('logo_image')) {
+    $logo_image = $cache->retrieve('logo_image');
+    if (!empty($logo_image)) {
+        $smarty->assign('LOGO_IMAGE', $logo_image);
+    }
+}
 
 if ($user->isLoggedIn()) {
     // Get unread alerts and messages
@@ -195,5 +231,12 @@ if ($user->isLoggedIn()) {
         'LOADING' => $language->get('general', 'loading'),
         'MESSAGING' => $language->get('user', 'messaging'),
         'ALERTS' => $language->get('user', 'alerts'),
+    ));
+    
+    // Logged in user data for welcome banner
+    $smarty->assign('LOGGED_IN_USER', array(
+        'id' => $user->data()->id,
+        'username' => $user->getDisplayname(),
+        'avatar' => $user->getAvatar()
     ));
 }
